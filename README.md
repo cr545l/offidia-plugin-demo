@@ -26,6 +26,8 @@ One plugin directly: `https://cr545l.github.io/offidia/?plugin=https://github.co
 - Every plugin runs in a sandboxed iframe with no origin. It cannot read offidia's page, this browser's storage (AI keys, cloud tokens), your files or the network. It talks to offidia only through `window.offidia`, and only as far as its `permissions` allow.
 - Each browser allows a plugin by the sha256 of its code. A file that arrives with a new or changed plugin runs nothing until someone reviews it.
 
+Every plugin here speaks offidia's six app languages (English, 한국어, 日本語, 简体中文, Español, Français): the manifest's `locales` translates the name and description shown in Browse and Settings, and `offidia.i18n` translates what the plugin shows. Numbers and dates use `offidia.locale`.
+
 The full API is in offidia's [plugin guide](https://github.com/cr545l/offidia/blob/main/docs/plugins.md).
 
 ## Layout
@@ -42,13 +44,13 @@ tools/bundle.mjs          checks the plugins and writes catalog.json and dist/
 
 ## Make your own
 
-1. Copy `plugins/hello-world` to `plugins/<your-id>` and change `manifest.json` (`id` must match the folder name).
+1. Copy `plugins/hello-world` to `plugins/<your-id>` and change `manifest.json` (`id` must match the folder name). Its `locales` and the `offidia.i18n` table at the top of `main.js` show how to translate; English is the fallback, so you can start with English only.
 2. Try it while you work:
    - serve this folder with CORS (`npx serve --cors .`), open a downloaded `offidia.html`, then use **Settings › Plugins › Install… › From URL…** with `http://localhost:3000/plugins/<your-id>/manifest.json`;
    - or **From file…** and pick `manifest.json` and `main.js` together.
 
    Installing the same id again updates it.
-3. Run `node tools/bundle.mjs`. It checks every plugin (manifest fields, permissions, size limits, styles that load nothing from outside, code that parses) and regenerates `catalog.json` and `dist/`. `node tools/bundle.mjs --check` fails when they are out of date, which is useful in CI.
+3. Run `node tools/bundle.mjs`. It checks every plugin (manifest fields, permissions, translations, size limits, styles that load nothing from outside, code that parses), warns about languages a plugin does not translate yet, and regenerates `catalog.json` and `dist/`. `node tools/bundle.mjs --check` fails when they are out of date, which is useful in CI.
 4. Push. Anyone can now browse your repository from offidia: paste `https://github.com/<you>/<repo>` into **Settings › Plugins › Browse**, or share `…/offidia.html?plugin=https://github.com/<you>/<repo>`.
 
 Coding agents are good at this: give one the plugin guide and a description of what you want.

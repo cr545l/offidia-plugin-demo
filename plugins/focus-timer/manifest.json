@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "A focus (Pomodoro) timer in a side panel. Opens from the sidebar, the toolbar or Alt+Shift+F, follows the page you are on and can log a finished session to it.",
+  "locales": {
+    "ko": {
+      "name": "집중 타이머",
+      "description": "사이드 패널의 집중(뽀모도로) 타이머입니다. 사이드바 · 툴바 · Alt+Shift+F로 열고, 보고 있는 페이지를 따라가며, 끝난 집중 시간을 그 페이지에 기록할 수 있습니다."
+    },
+    "ja": {
+      "name": "集中タイマー",
+      "description": "サイドパネルの集中（ポモドーロ）タイマーです。サイドバー・ツールバー・Alt+Shift+F で開き、表示中のページに合わせて動き、終わったセッションをそのページに記録できます。"
+    },
+    "zh": {
+      "name": "专注计时器",
+      "description": "侧边面板中的专注（番茄钟）计时器。可从侧边栏、工具栏或 Alt+Shift+F 打开，会跟随当前页面，并能把完成的专注时段记录到该页面。"
+    },
+    "es": {
+      "name": "Temporizador de concentración",
+      "description": "Un temporizador de concentración (Pomodoro) en un panel lateral. Se abre desde la barra lateral, la barra de herramientas o Alt+Shift+F, sigue la página en la que estás y puede anotar en ella cada sesión terminada."
+    },
+    "fr": {
+      "name": "Minuteur de concentration",
+      "description": "Un minuteur de concentration (Pomodoro) dans un panneau latéral. S’ouvre depuis la barre latérale, la barre d’outils ou Alt+Shift+F, suit la page où vous êtes et peut y noter chaque session terminée."
+    }
+  },
   "icon": "timer",
   "permissions": [
     "doc:read",

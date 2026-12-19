@@ -1,6 +1,28 @@
 {
   "name": "offidia plugin demo",
   "description": "Example plugins for offidia: blocks, a page type, a database view, a side panel, formula functions, AI, network access and a theme. Each one is short enough to read in one sitting and copy.",
+  "locales": {
+    "ko": {
+      "name": "offidia 플러그인 데모",
+      "description": "offidia 예제 플러그인입니다: 블록, 페이지 종류, 데이터베이스 보기, 사이드 패널, 수식 함수, AI, 네트워크 접근, 테마. 하나하나 한자리에서 읽고 복사할 수 있을 만큼 짧습니다."
+    },
+    "ja": {
+      "name": "offidia プラグインデモ",
+      "description": "offidia のサンプルプラグインです。ブロック、ページの種類、データベースビュー、サイドパネル、数式関数、AI、ネットワークアクセス、テーマ。どれも一度に読んでコピーできる短さです。"
+    },
+    "zh": {
+      "name": "offidia 插件演示",
+      "description": "offidia 示例插件：块、页面类型、数据库视图、侧边面板、公式函数、AI、网络访问和主题。每一个都短到可以一口气读完并复制。"
+    },
+    "es": {
+      "name": "Demo de plugins de offidia",
+      "description": "Plugins de ejemplo para offidia: bloques, un tipo de página, una vista de base de datos, un panel lateral, funciones de fórmula, IA, acceso a la red y un tema. Cada uno se lee de una sentada y se puede copiar."
+    },
+    "fr": {
+      "name": "Démo de plugins offidia",
+      "description": "Des plugins d’exemple pour offidia : blocs, type de page, vue de base de données, panneau latéral, fonctions de formule, IA, accès réseau et thème. Chacun se lit d’une traite et se copie facilement."
+    }
+  },
   "plugins": [
     {
       "id": "mini-chart",
@@ -11,7 +33,29 @@
       "icon": "chart-column",
       "permissions": [],
       "path": "dist/mini-chart.json",
-      "source": "plugins/mini-chart/"
+      "source": "plugins/mini-chart/",
+      "locales": {
+        "ko": {
+          "name": "미니 차트",
+          "description": "숫자를 페이지에 담아 두는 차트 블록(막대 · 꺾은선 · 도넛)입니다. /chart로 넣습니다. 권한이 필요 없습니다."
+        },
+        "ja": {
+          "name": "ミニチャート",
+          "description": "数値をページに保存するグラフブロック（棒・折れ線・ドーナツ）です。/chart で挿入します。権限は不要です。"
+        },
+        "zh": {
+          "name": "迷你图表",
+          "description": "把数字保存在页面中的图表块（柱状、折线或环形）。输入 /chart 插入。不需要任何权限。"
+        },
+        "es": {
+          "name": "Minigráfico",
+          "description": "Un bloque de gráfico (barras, líneas o anillo) que guarda sus números en la página. Escribe /chart. No necesita permisos."
+        },
+        "fr": {
+          "name": "Mini graphique",
+          "description": "Un bloc graphique (barres, courbe ou anneau) dont les chiffres restent dans la page. Tapez /chart. Aucune autorisation nécessaire."
+        }
+      }
     },
     {
       "id": "chart-view",
@@ -22,7 +66,29 @@
       "icon": "chart-bar",
       "permissions": [],
       "path": "dist/chart-view.json",
-      "source": "plugins/chart-view/"
+      "source": "plugins/chart-view/",
+      "locales": {
+        "ko": {
+          "name": "차트 보기",
+          "description": "행을 막대 차트로 묶어 보여 주는 데이터베이스 보기입니다(개수 또는 숫자 속성의 합계). 막대를 누르면 그 행 목록이 나오고 행을 열 수 있습니다. 데이터베이스 보기의 레이아웃에서 고르세요."
+        },
+        "ja": {
+          "name": "チャートビュー",
+          "description": "行を棒グラフにまとめるデータベースビューです（件数、または数値プロパティの合計）。棒をクリックするとその行の一覧が出て、行を開けます。データベースビューのレイアウトで選んでください。"
+        },
+        "zh": {
+          "name": "图表视图",
+          "description": "把行汇总成柱状图的数据库视图（计数或数字属性的总和）。点击柱子可列出对应的行并打开。在数据库视图的布局中选择它。"
+        },
+        "es": {
+          "name": "Vista de gráfico",
+          "description": "Una vista de base de datos que agrupa las filas en un gráfico de barras (recuento o suma de una propiedad numérica). Haz clic en una barra para ver sus filas y abrir una. Elígela en el diseño de una vista."
+        },
+        "fr": {
+          "name": "Vue graphique",
+          "description": "Une vue de base de données qui regroupe les lignes en graphique à barres (nombre, ou somme d’une propriété numérique). Cliquez sur une barre pour voir ses lignes et en ouvrir une. Choisissez-la dans la disposition d’une vue."
+        }
+      }
     },
     {
       "id": "sketch-page",
@@ -33,7 +99,29 @@
       "icon": "pencil",
       "permissions": [],
       "path": "dist/sketch-page.json",
-      "source": "plugins/sketch-page/"
+      "source": "plugins/sketch-page/",
+      "locales": {
+        "ko": {
+          "name": "스케치 페이지",
+          "description": "새로운 종류의 페이지인 그림판입니다. 사이드바의 + 메뉴나 /스케치 페이지로 만듭니다. 그린 획은 페이지에 저장됩니다."
+        },
+        "ja": {
+          "name": "スケッチページ",
+          "description": "新しい種類のページ、お絵かきキャンバスです。サイドバーの + メニューか /スケッチページ で作成します。描いた線はページに保存されます。"
+        },
+        "zh": {
+          "name": "草图页面",
+          "description": "一种新的页面：绘图画布。可从侧边栏的 + 菜单或 /草图页面 创建。笔画保存在页面中。"
+        },
+        "es": {
+          "name": "Página de boceto",
+          "description": "Un nuevo tipo de página: un lienzo para dibujar. Créala desde el menú + de la barra lateral o con /Página de Boceto. Los trazos se guardan en la página."
+        },
+        "fr": {
+          "name": "Page de croquis",
+          "description": "Un nouveau type de page : une toile de dessin. Créez-en une depuis le menu + de la barre latérale ou avec /Page Croquis. Les traits sont enregistrés dans la page."
+        }
+      }
     },
     {
       "id": "focus-timer",
@@ -47,7 +135,29 @@
         "doc:write"
       ],
       "path": "dist/focus-timer.json",
-      "source": "plugins/focus-timer/"
+      "source": "plugins/focus-timer/",
+      "locales": {
+        "ko": {
+          "name": "집중 타이머",
+          "description": "사이드 패널의 집중(뽀모도로) 타이머입니다. 사이드바 · 툴바 · Alt+Shift+F로 열고, 보고 있는 페이지를 따라가며, 끝난 집중 시간을 그 페이지에 기록할 수 있습니다."
+        },
+        "ja": {
+          "name": "集中タイマー",
+          "description": "サイドパネルの集中（ポモドーロ）タイマーです。サイドバー・ツールバー・Alt+Shift+F で開き、表示中のページに合わせて動き、終わったセッションをそのページに記録できます。"
+        },
+        "zh": {
+          "name": "专注计时器",
+          "description": "侧边面板中的专注（番茄钟）计时器。可从侧边栏、工具栏或 Alt+Shift+F 打开，会跟随当前页面，并能把完成的专注时段记录到该页面。"
+        },
+        "es": {
+          "name": "Temporizador de concentración",
+          "description": "Un temporizador de concentración (Pomodoro) en un panel lateral. Se abre desde la barra lateral, la barra de herramientas o Alt+Shift+F, sigue la página en la que estás y puede anotar en ella cada sesión terminada."
+        },
+        "fr": {
+          "name": "Minuteur de concentration",
+          "description": "Un minuteur de concentration (Pomodoro) dans un panneau latéral. S’ouvre depuis la barre latérale, la barre d’outils ou Alt+Shift+F, suit la page où vous êtes et peut y noter chaque session terminée."
+        }
+      }
     },
     {
       "id": "ai-summary",
@@ -62,7 +172,29 @@
         "ai"
       ],
       "path": "dist/ai-summary.json",
-      "source": "plugins/ai-summary/"
+      "source": "plugins/ai-summary/",
+      "locales": {
+        "ko": {
+          "name": "AI 요약",
+          "description": "이 페이지를 AI 프로바이더에게 요약시키는 요약 블록, 맨 위에 TL;DR 콜아웃을 넣는 명령, AI 채팅이 부를 수 있는 text_stats 도구입니다. 설정 › AI에서 정한 AI 프로바이더를 쓰며, 플러그인은 키를 보지 못합니다."
+        },
+        "ja": {
+          "name": "AI要約",
+          "description": "ページをAIプロバイダーに要約させる要約ブロック、先頭にTL;DRのコールアウトを追加するコマンド、AIチャットが呼び出せる text_stats ツールです。設定 › AI で設定したAIプロバイダーを使い、プラグインはキーを見られません。"
+        },
+        "zh": {
+          "name": "AI 摘要",
+          "description": "一个请 AI 提供商总结页面的摘要块、一个在顶部添加 TL;DR 标注的命令，以及 AI 聊天可以调用的 text_stats 工具。使用 设置 › AI 中设置的 AI 提供商，插件看不到密钥。"
+        },
+        "es": {
+          "name": "Resumen con IA",
+          "description": "Un bloque que pide a tu proveedor de IA un resumen de la página, un comando que añade un aviso destacado TL;DR y una herramienta text_stats que el chat de IA puede usar. Usa el proveedor de IA de Configuración › IA; el plugin nunca ve la clave."
+        },
+        "fr": {
+          "name": "Résumé IA",
+          "description": "Un bloc qui demande à votre fournisseur d’IA de résumer la page, une commande qui ajoute un encadré TL;DR et un outil text_stats que le chat IA peut appeler. Utilise le fournisseur d’IA de Paramètres › IA ; le plugin ne voit jamais la clé."
+        }
+      }
     },
     {
       "id": "weather",
@@ -76,7 +208,29 @@
         "net:https://geocoding-api.open-meteo.com"
       ],
       "path": "dist/weather.json",
-      "source": "plugins/weather/"
+      "source": "plugins/weather/",
+      "locales": {
+        "ko": {
+          "name": "날씨",
+          "description": "Open-Meteo의 실시간 날씨 블록(지금과 앞으로 3일)이며 API 키가 필요 없습니다. 플러그인이 정해진 주소에만 네트워크를 요청하는 방법과 설정(단위 · 기본 도시)을 보여 줍니다."
+        },
+        "ja": {
+          "name": "天気",
+          "description": "Open-Meteo のリアルタイム天気ブロック（現在と今後3日間）で、APIキーは不要です。プラグインが指定したアドレスにだけネットワークアクセスを求める方法と、設定（単位・既定の都市）を示します。"
+        },
+        "zh": {
+          "name": "天气",
+          "description": "来自 Open-Meteo 的实时天气块（当前及未来 3 天），无需 API 密钥。演示插件如何只向指定地址申请网络访问，以及插件设置（单位、默认城市）。"
+        },
+        "es": {
+          "name": "Tiempo",
+          "description": "Un bloque con el tiempo en directo (ahora y los próximos 3 días) de Open-Meteo, que no necesita clave de API. Muestra cómo un plugin pide acceso a la red solo para direcciones concretas, y tiene ajustes (unidades, ciudad predeterminada)."
+        },
+        "fr": {
+          "name": "Météo",
+          "description": "Un bloc météo en direct (maintenant et les 3 prochains jours) d’Open-Meteo, sans clé d’API. Montre comment un plugin demande l’accès réseau à des adresses précises seulement, avec des réglages (unités, ville par défaut)."
+        }
+      }
     },
     {
       "id": "formula-kit",
@@ -87,7 +241,29 @@
       "icon": "sigma",
       "permissions": [],
       "path": "dist/formula-kit.json",
-      "source": "plugins/formula-kit/"
+      "source": "plugins/formula-kit/",
+      "locales": {
+        "ko": {
+          "name": "수식 모음",
+          "description": "데이터베이스 수식에 쓰는 함수 slugify, wordCount, roman, progressBar, currency입니다. 수식 편집기의 플러그인 분류에 나옵니다."
+        },
+        "ja": {
+          "name": "数式キット",
+          "description": "データベースの数式で使える関数 slugify、wordCount、roman、progressBar、currency です。数式エディタの「プラグイン」に表示されます。"
+        },
+        "zh": {
+          "name": "公式工具包",
+          "description": "用于数据库公式的额外函数：slugify、wordCount、roman、progressBar 和 currency。它们显示在公式编辑器的“插件”分类中。"
+        },
+        "es": {
+          "name": "Kit de fórmulas",
+          "description": "Funciones extra para fórmulas de bases de datos: slugify, wordCount, roman, progressBar y currency. Aparecen en el editor de fórmulas, en Plugins."
+        },
+        "fr": {
+          "name": "Kit de formules",
+          "description": "Des fonctions en plus pour les formules de bases de données : slugify, wordCount, roman, progressBar et currency. Elles apparaissent dans l’éditeur de formules, sous Plugins."
+        }
+      }
     },
     {
       "id": "word-count",
@@ -100,7 +276,29 @@
         "doc:read"
       ],
       "path": "dist/word-count.json",
-      "source": "plugins/word-count/"
+      "source": "plugins/word-count/",
+      "locales": {
+        "ko": {
+          "name": "단어 수",
+          "description": "페이지나 선택한 글의 단어 수 · 글자 수 · 읽는 시간을 셉니다. 툴바 단추와 Alt+Shift+W 단축키를 더합니다."
+        },
+        "ja": {
+          "name": "単語数",
+          "description": "ページまたは選択したテキストの単語数・文字数・読了時間を数えます。ツールバーのボタンと Alt+Shift+W ショートカットを追加します。"
+        },
+        "zh": {
+          "name": "字数统计",
+          "description": "统计页面或所选文字的词数、字符数和阅读时间。添加一个工具栏按钮和 Alt+Shift+W 快捷键。"
+        },
+        "es": {
+          "name": "Recuento de palabras",
+          "description": "Cuenta las palabras, los caracteres y el tiempo de lectura de la página o del texto seleccionado. Añade un botón en la barra de herramientas y el atajo Alt+Shift+W."
+        },
+        "fr": {
+          "name": "Nombre de mots",
+          "description": "Compte les mots, les caractères et le temps de lecture de la page ou du texte sélectionné. Ajoute un bouton dans la barre d’outils et le raccourci Alt+Shift+W."
+        }
+      }
     },
     {
       "id": "paper-theme",
@@ -111,7 +309,29 @@
       "icon": "palette",
       "permissions": [],
       "path": "dist/paper-theme.json",
-      "source": "plugins/paper-theme/"
+      "source": "plugins/paper-theme/",
+      "locales": {
+        "ko": {
+          "name": "종이 테마",
+          "description": "라이트 모드는 따뜻한 종이색, 다크 모드는 부드러운 세피아, 제목은 세리프 글꼴로 바꿉니다. 스타일만 있는 플러그인이라 설정 › 플러그인에서 끄면 원래대로 돌아갑니다."
+        },
+        "ja": {
+          "name": "ペーパーテーマ",
+          "description": "ライトモードは温かみのある紙の色、ダークモードはやわらかなセピア、見出しは明朝体にします。スタイルだけのプラグインなので、設定 › プラグイン でオフにすると元に戻ります。"
+        },
+        "zh": {
+          "name": "纸张主题",
+          "description": "浅色模式使用温暖的纸张色，深色模式使用柔和的棕褐色，标题使用衬线字体。这是只有样式的插件，在 设置 › 插件 中关闭即可恢复。"
+        },
+        "es": {
+          "name": "Tema papel",
+          "description": "Colores cálidos de papel en modo claro y un sepia suave en modo oscuro, con títulos en serif. Es un plugin solo de estilos: desactívalo en Configuración › Plugins para volver."
+        },
+        "fr": {
+          "name": "Thème papier",
+          "description": "Des couleurs chaudes de papier en mode clair et un sépia doux en mode sombre, avec des titres à empattements. Un plugin de styles uniquement : désactivez-le dans Paramètres › Plugins pour revenir."
+        }
+      }
     },
     {
       "id": "hello-world",
@@ -125,7 +345,29 @@
         "doc:write"
       ],
       "path": "dist/hello-world.json",
-      "source": "plugins/hello-world/"
+      "source": "plugins/hello-world/",
+      "locales": {
+        "ko": {
+          "name": "헬로 월드",
+          "description": "가장 작은 쓸모 있는 플러그인: 한 줄을 쓰는 명령과 슬래시 항목입니다. 이 폴더를 복사해 내 플러그인을 시작하세요."
+        },
+        "ja": {
+          "name": "ハローワールド",
+          "description": "いちばん小さな実用プラグインです。1行を書くコマンドとスラッシュ項目があります。このフォルダをコピーして自分のプラグインを始めましょう。"
+        },
+        "zh": {
+          "name": "Hello world",
+          "description": "最小的实用插件：一个写入一行文字的命令和一个斜杠菜单项。复制这个文件夹，开始编写你自己的插件。"
+        },
+        "es": {
+          "name": "Hola mundo",
+          "description": "El plugin útil más pequeño: un comando y un elemento del menú / que escriben una línea. Copia esta carpeta para empezar el tuyo."
+        },
+        "fr": {
+          "name": "Bonjour le monde",
+          "description": "Le plus petit plugin utile : une commande et un élément du menu / qui écrivent une ligne. Copiez ce dossier pour commencer le vôtre."
+        }
+      }
     }
   ]
 }

@@ -3,6 +3,16 @@
 // one full-page block of this kind. The strokes are the block's data (256 KB at most), saved with ctx.update.
 const { pages } = offidia
 
+const t = offidia.i18n({
+  en: { name: 'Sketch', stroke: '1 stroke', strokes: '{n} strokes', draw: 'Draw here', empty: 'Empty sketch', full: 'This sketch is full. Start a new sketch page.', snap: 'Sketch · {strokes}', color: 'Color', fine: 'Fine', medium: 'Medium', bold: 'Bold', undo: 'Undo stroke', clear: 'Clear' },
+  ko: { name: '스케치', stroke: '획 1개', strokes: '획 {n}개', draw: '여기에 그리세요', empty: '빈 스케치', full: '이 스케치는 가득 찼습니다. 새 스케치 페이지를 만드세요.', snap: '스케치 · {strokes}', color: '색', fine: '가늘게', medium: '보통', bold: '굵게', undo: '획 되돌리기', clear: '모두 지우기' },
+  ja: { name: 'スケッチ', stroke: '1ストローク', strokes: '{n}ストローク', draw: 'ここに描いてください', empty: '空のスケッチ', full: 'このスケッチはいっぱいです。新しいスケッチページを作ってください。', snap: 'スケッチ · {strokes}', color: '色', fine: '細', medium: '中', bold: '太', undo: '1画戻す', clear: 'すべて消去' },
+  zh: { name: '草图', stroke: '1 笔', strokes: '{n} 笔', draw: '在这里画', empty: '空白草图', full: '此草图已满，请新建一个草图页面。', snap: '草图 · {strokes}', color: '颜色', fine: '细', medium: '中', bold: '粗', undo: '撤销一笔', clear: '清空' },
+  es: { name: 'Boceto', stroke: '1 trazo', strokes: '{n} trazos', draw: 'Dibuja aquí', empty: 'Boceto vacío', full: 'Este boceto está lleno. Crea una nueva página de boceto.', snap: 'Boceto · {strokes}', color: 'Color', fine: 'Fino', medium: 'Medio', bold: 'Grueso', undo: 'Deshacer trazo', clear: 'Borrar todo' },
+  fr: { name: 'Croquis', stroke: '1 trait', strokes: '{n} traits', draw: 'Dessinez ici', empty: 'Croquis vide', full: 'Ce croquis est plein. Créez une nouvelle page de croquis.', snap: 'Croquis · {strokes}', color: 'Couleur', fine: 'Fin', medium: 'Moyen', bold: 'Épais', undo: 'Annuler le trait', clear: 'Tout effacer' },
+})
+const count = (n) => (n === 1 ? t('stroke') : t('strokes', { n }))
+
 const COLORS = ['#37352f', '#e03e3e', '#2383e2', '#0f9d58', '#f2a600', '#9065b0']
 const SIZES = [2, 5, 12]
 const LIMIT = 240000 // stay under the 256 KB data limit
@@ -37,12 +47,12 @@ function paint() {
     if (s.p.length === 2) g.lineTo(s.p[0] + 0.1, s.p[1])
     g.stroke()
   }
-  if (info) info.textContent = strokes.length ? `${strokes.length} stroke${strokes.length === 1 ? '' : 's'}` : ctxNow?.edit ? 'Draw here' : 'Empty sketch'
+  if (info) info.textContent = strokes.length ? count(strokes.length) : ctxNow?.edit ? t('draw') : t('empty')
 }
 function save() {
   const data = { strokes }
-  if (JSON.stringify(data).length > LIMIT) { strokes.pop(); paint(); offidia.ui.toast('This sketch is full. Start a new sketch page.'); return }
-  ctxNow.update(data, { text: `Sketch · ${strokes.length} stroke${strokes.length === 1 ? '' : 's'}` })
+  if (JSON.stringify(data).length > LIMIT) { strokes.pop(); paint(); offidia.ui.toast(t('full')); return }
+  ctxNow.update(data, { text: t('snap', { strokes: count(strokes.length) }) })
 }
 
 function render(root, ctx) {
@@ -55,17 +65,17 @@ function render(root, ctx) {
   info = document.createElement('span')
   if (ctx.edit) {
     for (const c of COLORS) {
-      const b = document.createElement('button'); b.className = 'sw' + (c === color ? ' on' : ''); b.style.background = ink(c); b.title = 'Color'
+      const b = document.createElement('button'); b.className = 'sw' + (c === color ? ' on' : ''); b.style.background = ink(c); b.title = t('color')
       b.onclick = () => { color = c; for (const x of bar.querySelectorAll('.sw')) x.classList.toggle('on', x === b) }
       bar.append(b)
     }
     for (const w of SIZES) {
-      const b = document.createElement('button'); b.className = 'sz' + (w === size ? ' on' : ''); b.textContent = ['Fine', 'Medium', 'Bold'][SIZES.indexOf(w)]
+      const b = document.createElement('button'); b.className = 'sz' + (w === size ? ' on' : ''); b.textContent = [t('fine'), t('medium'), t('bold')][SIZES.indexOf(w)]
       b.onclick = () => { size = w; for (const x of bar.querySelectorAll('.sz')) x.classList.toggle('on', x === b) }
       bar.append(b)
     }
-    const undo = document.createElement('button'); undo.textContent = 'Undo stroke'; undo.onclick = () => { if (strokes.length) { strokes = strokes.slice(0, -1); paint(); save() } }
-    const clear = document.createElement('button'); clear.textContent = 'Clear'; clear.onclick = () => { if (strokes.length) { strokes = []; paint(); save() } }
+    const undo = document.createElement('button'); undo.textContent = t('undo'); undo.onclick = () => { if (strokes.length) { strokes = strokes.slice(0, -1); paint(); save() } }
+    const clear = document.createElement('button'); clear.textContent = t('clear'); clear.onclick = () => { if (strokes.length) { strokes = []; paint(); save() } }
     const sp = document.createElement('span'); sp.className = 'sp'
     bar.append(sp, info, undo, clear)
     let cur = null
@@ -88,7 +98,7 @@ new ResizeObserver(() => paint()).observe(document.body)
 offidia.on('theme', () => paint())
 
 pages.define('sketch', {
-  name: 'Sketch',
+  name: t('name'),
   icon: 'pencil',
   data: { strokes: [] },
   render,

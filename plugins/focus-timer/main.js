@@ -2,13 +2,34 @@
 // The panel frame lives while the panel is open; the "page" and "mode" events keep it in step with offidia.
 const { panels, commands, doc, ui, on, settings } = offidia
 
+const t = offidia.i18n({
+  en: { name: 'Focus timer', open: 'Open focus timer', focusMin: 'Focus minutes', restMin: 'Break minutes', sound: 'Play a sound when time is up', focus: 'Focus', rest: 'Break',
+    start: 'Start', pause: 'Pause', resume: 'Resume', reset: 'Reset', skip: 'Skip', on: 'On: {title}', untitled: 'Untitled', doneFocus: 'Focus session done. Take a break.', doneRest: 'Break is over.',
+    entry: '✓ {min} min · {time} · {page}', log: 'Log to page', logLine: '- [x] Focus session · {min} min · {at}', logged: 'Logged to “{page}”' },
+  ko: { name: '집중 타이머', open: '집중 타이머 열기', focusMin: '집중 시간(분)', restMin: '쉬는 시간(분)', sound: '시간이 다 되면 소리 내기', focus: '집중', rest: '휴식',
+    start: '시작', pause: '일시 정지', resume: '계속', reset: '처음으로', skip: '건너뛰기', on: '지금: {title}', untitled: '제목 없음', doneFocus: '집중 시간이 끝났습니다. 잠시 쉬세요.', doneRest: '쉬는 시간이 끝났습니다.',
+    entry: '✓ {min}분 · {time} · {page}', log: '페이지에 기록', logLine: '- [x] 집중 · {min}분 · {at}', logged: '“{page}”에 기록했습니다' },
+  ja: { name: '集中タイマー', open: '集中タイマーを開く', focusMin: '集中時間（分）', restMin: '休憩時間（分）', sound: '時間になったら音を鳴らす', focus: '集中', rest: '休憩',
+    start: 'スタート', pause: '一時停止', resume: '再開', reset: 'リセット', skip: 'スキップ', on: '表示中: {title}', untitled: '無題', doneFocus: '集中セッションが終わりました。休憩しましょう。', doneRest: '休憩が終わりました。',
+    entry: '✓ {min}分 · {time} · {page}', log: 'ページに記録', logLine: '- [x] 集中セッション · {min}分 · {at}', logged: '「{page}」に記録しました' },
+  zh: { name: '专注计时器', open: '打开专注计时器', focusMin: '专注时长（分钟）', restMin: '休息时长（分钟）', sound: '时间到时播放提示音', focus: '专注', rest: '休息',
+    start: '开始', pause: '暂停', resume: '继续', reset: '重置', skip: '跳过', on: '当前：{title}', untitled: '无标题', doneFocus: '专注时段结束，休息一下吧。', doneRest: '休息结束。',
+    entry: '✓ {min} 分钟 · {time} · {page}', log: '记录到页面', logLine: '- [x] 专注时段 · {min} 分钟 · {at}', logged: '已记录到“{page}”' },
+  es: { name: 'Temporizador de concentración', open: 'Abrir temporizador de concentración', focusMin: 'Minutos de concentración', restMin: 'Minutos de descanso', sound: 'Sonar al terminar el tiempo', focus: 'Concentración', rest: 'Descanso',
+    start: 'Empezar', pause: 'Pausar', resume: 'Reanudar', reset: 'Reiniciar', skip: 'Saltar', on: 'En: {title}', untitled: 'Sin título', doneFocus: 'Sesión de concentración terminada. Toma un descanso.', doneRest: 'Se acabó el descanso.',
+    entry: '✓ {min} min · {time} · {page}', log: 'Anotar en la página', logLine: '- [x] Sesión de concentración · {min} min · {at}', logged: 'Anotado en «{page}»' },
+  fr: { name: 'Minuteur de concentration', open: 'Ouvrir le minuteur de concentration', focusMin: 'Minutes de concentration', restMin: 'Minutes de pause', sound: 'Jouer un son à la fin', focus: 'Concentration', rest: 'Pause',
+    start: 'Démarrer', pause: 'Mettre en pause', resume: 'Reprendre', reset: 'Réinitialiser', skip: 'Passer', on: 'Sur : {title}', untitled: 'Sans titre', doneFocus: 'Session de concentration terminée. Faites une pause.', doneRest: 'La pause est terminée.',
+    entry: '✓ {min} min · {time} · {page}', log: 'Noter dans la page', logLine: '- [x] Session de concentration · {min} min · {at}', logged: 'Noté dans « {page} »' },
+})
+
 settings.define([
-  { key: 'focus', type: 'number', label: 'Focus minutes', default: 25 },
-  { key: 'rest', type: 'number', label: 'Break minutes', default: 5 },
-  { key: 'sound', type: 'toggle', label: 'Play a sound when time is up', default: true },
+  { key: 'focus', type: 'number', label: t('focusMin'), default: 25 },
+  { key: 'rest', type: 'number', label: t('restMin'), default: 5 },
+  { key: 'sound', type: 'toggle', label: t('sound'), default: true },
 ])
 
-commands.add({ id: 'open', name: 'Open focus timer', hotkey: 'Alt+Shift+F', toolbar: { icon: 'timer', title: 'Focus timer' }, run: () => ui.openPanel('timer') })
+commands.add({ id: 'open', name: t('open'), hotkey: 'Alt+Shift+F', toolbar: { icon: 'timer', title: t('name') }, run: () => ui.openPanel('timer') })
 
 document.head.append(Object.assign(document.createElement('style'), { textContent: `
   .ft{padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;font-size:14px}
@@ -44,20 +65,20 @@ function tick() {
   left -= 1
   if (left > 0) { paint(); return }
   beep()
-  if (phase === 'focus') { done.push({ at: new Date(), min: Math.round(total / 60), page: pageTitle, pageId }); ui.toast('Focus session done. Take a break.') }
-  else ui.toast('Break is over.')
+  if (phase === 'focus') { done.push({ at: new Date(), min: Math.round(total / 60), page: pageTitle, pageId }); ui.toast(t('doneFocus')) }
+  else ui.toast(t('doneRest'))
   reset(phase === 'focus' ? 'rest' : 'focus')
 }
 async function follow(id) {
   pageId = id
   const p = id ? await doc.page(id) : null
-  pageTitle = (p && p.title) || 'Untitled'
+  pageTitle = (p && p.title) || t('untitled')
   paint()
 }
 
 panels.add({
   id: 'timer',
-  name: 'Focus timer',
+  name: t('name'),
   icon: 'timer',
   async render(root, ctx) {
     edit = ctx.mode === 'edit'
@@ -67,25 +88,26 @@ panels.add({
       <div class="ft-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/>
         <circle class="arc" cx="100" cy="100" r="${R}" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}"/></svg>
         <div class="ft-time"></div><div class="ft-phase"></div></div>
-      <div class="ft-btns"><button class="go"></button><button class="rs">Reset</button><button class="sk">Skip</button></div>
+      <div class="ft-btns"><button class="go"></button><button class="rs"></button><button class="sk"></button></div>
       <ul class="ft-log"></ul></div>`
     const $ = (q) => root.querySelector(q)
+    $('.rs').textContent = t('reset'); $('.sk').textContent = t('skip')
     paint = () => {
       $('.ft-time').textContent = fmt(left)
-      $('.ft-phase').textContent = phase === 'focus' ? 'Focus' : 'Break'
+      $('.ft-phase').textContent = phase === 'focus' ? t('focus') : t('rest')
       $('.arc').style.strokeDashoffset = String(C * (1 - left / total))
       $('.arc').style.stroke = phase === 'focus' ? 'var(--accent)' : 'var(--ok)'
-      $('.go').textContent = timer ? 'Pause' : left < total ? 'Resume' : 'Start'
-      $('.ft-page').textContent = pageTitle ? 'On: ' + pageTitle : ''
+      $('.go').textContent = timer ? t('pause') : left < total ? t('resume') : t('start')
+      $('.ft-page').textContent = pageTitle ? t('on', { title: pageTitle }) : ''
       const log = $('.ft-log'); log.textContent = ''
       for (const d of done.slice().reverse()) {
         const li = document.createElement('li')
-        li.textContent = `✓ ${d.min} min · ${d.at.toLocaleTimeString(offidia.lang, { hour: '2-digit', minute: '2-digit' })} · ${d.page} `
+        li.textContent = t('entry', { min: d.min, time: d.at.toLocaleTimeString(offidia.locale, { hour: '2-digit', minute: '2-digit' }), page: d.page }) + ' '
         if (edit && d.pageId && !d.logged) {
-          const b = document.createElement('button'); b.textContent = 'Log to page'; b.style.cssText = 'padding:0 8px;margin-left:4px;font-size:12px'
+          const b = document.createElement('button'); b.textContent = t('log'); b.style.cssText = 'padding:0 8px;margin-left:4px;font-size:12px'
           b.onclick = async () => {
-            await doc.appendMarkdown(d.pageId, `- [x] Focus session · ${d.min} min · ${d.at.toLocaleString(offidia.lang)}`)
-            d.logged = true; paint(); ui.toast('Logged to ' + d.page)
+            await doc.appendMarkdown(d.pageId, t('logLine', { min: d.min, at: d.at.toLocaleString(offidia.locale) }))
+            d.logged = true; paint(); ui.toast(t('logged', { page: d.page }))
           }
           li.append(b)
         }

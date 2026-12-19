@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "A new kind of page: a drawing canvas. Create one from the sidebar's + menu or with /Sketch page. The strokes are saved in the page.",
+  "locales": {
+    "ko": {
+      "name": "스케치 페이지",
+      "description": "새로운 종류의 페이지인 그림판입니다. 사이드바의 + 메뉴나 /스케치 페이지로 만듭니다. 그린 획은 페이지에 저장됩니다."
+    },
+    "ja": {
+      "name": "スケッチページ",
+      "description": "新しい種類のページ、お絵かきキャンバスです。サイドバーの + メニューか /スケッチページ で作成します。描いた線はページに保存されます。"
+    },
+    "zh": {
+      "name": "草图页面",
+      "description": "一种新的页面：绘图画布。可从侧边栏的 + 菜单或 /草图页面 创建。笔画保存在页面中。"
+    },
+    "es": {
+      "name": "Página de boceto",
+      "description": "Un nuevo tipo de página: un lienzo para dibujar. Créala desde el menú + de la barra lateral o con /Página de Boceto. Los trazos se guardan en la página."
+    },
+    "fr": {
+      "name": "Page de croquis",
+      "description": "Un nouveau type de page : une toile de dessin. Créez-en une depuis le menu + de la barre latérale ou avec /Page Croquis. Les traits sont enregistrés dans la page."
+    }
+  },
   "icon": "pencil",
   "permissions": []
 }

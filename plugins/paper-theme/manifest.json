@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "Warm paper colors for light mode and a soft sepia dark mode, with serif headings. A styles-only plugin: turn it off in Settings › Plugins to go back.",
+  "locales": {
+    "ko": {
+      "name": "종이 테마",
+      "description": "라이트 모드는 따뜻한 종이색, 다크 모드는 부드러운 세피아, 제목은 세리프 글꼴로 바꿉니다. 스타일만 있는 플러그인이라 설정 › 플러그인에서 끄면 원래대로 돌아갑니다."
+    },
+    "ja": {
+      "name": "ペーパーテーマ",
+      "description": "ライトモードは温かみのある紙の色、ダークモードはやわらかなセピア、見出しは明朝体にします。スタイルだけのプラグインなので、設定 › プラグイン でオフにすると元に戻ります。"
+    },
+    "zh": {
+      "name": "纸张主题",
+      "description": "浅色模式使用温暖的纸张色，深色模式使用柔和的棕褐色，标题使用衬线字体。这是只有样式的插件，在 设置 › 插件 中关闭即可恢复。"
+    },
+    "es": {
+      "name": "Tema papel",
+      "description": "Colores cálidos de papel en modo claro y un sepia suave en modo oscuro, con títulos en serif. Es un plugin solo de estilos: desactívalo en Configuración › Plugins para volver."
+    },
+    "fr": {
+      "name": "Thème papier",
+      "description": "Des couleurs chaudes de papier en mode clair et un sépia doux en mode sombre, avec des titres à empattements. Un plugin de styles uniquement : désactivez-le dans Paramètres › Plugins pour revenir."
+    }
+  },
   "icon": "palette",
   "permissions": []
 }

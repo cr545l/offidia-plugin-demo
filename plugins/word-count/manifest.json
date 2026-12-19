@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "Counts words, characters and reading time of the page or of the selected text. Adds a toolbar button and the Alt+Shift+W shortcut.",
+  "locales": {
+    "ko": {
+      "name": "단어 수",
+      "description": "페이지나 선택한 글의 단어 수 · 글자 수 · 읽는 시간을 셉니다. 툴바 단추와 Alt+Shift+W 단축키를 더합니다."
+    },
+    "ja": {
+      "name": "単語数",
+      "description": "ページまたは選択したテキストの単語数・文字数・読了時間を数えます。ツールバーのボタンと Alt+Shift+W ショートカットを追加します。"
+    },
+    "zh": {
+      "name": "字数统计",
+      "description": "统计页面或所选文字的词数、字符数和阅读时间。添加一个工具栏按钮和 Alt+Shift+W 快捷键。"
+    },
+    "es": {
+      "name": "Recuento de palabras",
+      "description": "Cuenta las palabras, los caracteres y el tiempo de lectura de la página o del texto seleccionado. Añade un botón en la barra de herramientas y el atajo Alt+Shift+W."
+    },
+    "fr": {
+      "name": "Nombre de mots",
+      "description": "Compte les mots, les caractères et le temps de lecture de la page ou du texte sélectionné. Ajoute un bouton dans la barre d’outils et le raccourci Alt+Shift+W."
+    }
+  },
   "icon": "whole-word",
   "permissions": [
     "doc:read"

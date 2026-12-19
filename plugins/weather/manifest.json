@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "A live weather block (now and the next 3 days) from Open-Meteo, which needs no API key. Shows how a plugin asks for network access to named addresses only, and has settings (units, default city).",
+  "locales": {
+    "ko": {
+      "name": "날씨",
+      "description": "Open-Meteo의 실시간 날씨 블록(지금과 앞으로 3일)이며 API 키가 필요 없습니다. 플러그인이 정해진 주소에만 네트워크를 요청하는 방법과 설정(단위 · 기본 도시)을 보여 줍니다."
+    },
+    "ja": {
+      "name": "天気",
+      "description": "Open-Meteo のリアルタイム天気ブロック（現在と今後3日間）で、APIキーは不要です。プラグインが指定したアドレスにだけネットワークアクセスを求める方法と、設定（単位・既定の都市）を示します。"
+    },
+    "zh": {
+      "name": "天气",
+      "description": "来自 Open-Meteo 的实时天气块（当前及未来 3 天），无需 API 密钥。演示插件如何只向指定地址申请网络访问，以及插件设置（单位、默认城市）。"
+    },
+    "es": {
+      "name": "Tiempo",
+      "description": "Un bloque con el tiempo en directo (ahora y los próximos 3 días) de Open-Meteo, que no necesita clave de API. Muestra cómo un plugin pide acceso a la red solo para direcciones concretas, y tiene ajustes (unidades, ciudad predeterminada)."
+    },
+    "fr": {
+      "name": "Météo",
+      "description": "Un bloc météo en direct (maintenant et les 3 prochains jours) d’Open-Meteo, sans clé d’API. Montre comment un plugin demande l’accès réseau à des adresses précises seulement, avec des réglages (unités, ville par défaut)."
+    }
+  },
   "icon": "cloud-sun",
   "permissions": [
     "net:https://api.open-meteo.com",

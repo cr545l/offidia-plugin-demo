@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "The smallest useful plugin: a command and a slash item that writes a line. Copy this folder to start your own.",
+  "locales": {
+    "ko": {
+      "name": "헬로 월드",
+      "description": "가장 작은 쓸모 있는 플러그인: 한 줄을 쓰는 명령과 슬래시 항목입니다. 이 폴더를 복사해 내 플러그인을 시작하세요."
+    },
+    "ja": {
+      "name": "ハローワールド",
+      "description": "いちばん小さな実用プラグインです。1行を書くコマンドとスラッシュ項目があります。このフォルダをコピーして自分のプラグインを始めましょう。"
+    },
+    "zh": {
+      "name": "Hello world",
+      "description": "最小的实用插件：一个写入一行文字的命令和一个斜杠菜单项。复制这个文件夹，开始编写你自己的插件。"
+    },
+    "es": {
+      "name": "Hola mundo",
+      "description": "El plugin útil más pequeño: un comando y un elemento del menú / que escriben una línea. Copia esta carpeta para empezar el tuyo."
+    },
+    "fr": {
+      "name": "Bonjour le monde",
+      "description": "Le plus petit plugin utile : une commande et un élément du menu / qui écrivent une ligne. Copiez ce dossier pour commencer le vôtre."
+    }
+  },
   "icon": "hand",
   "permissions": [
     "doc:read",

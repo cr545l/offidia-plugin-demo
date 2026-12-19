@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "Extra functions for database formulas: slugify, wordCount, roman, progressBar and currency. They appear in the formula editor under Plugins.",
+  "locales": {
+    "ko": {
+      "name": "수식 모음",
+      "description": "데이터베이스 수식에 쓰는 함수 slugify, wordCount, roman, progressBar, currency입니다. 수식 편집기의 플러그인 분류에 나옵니다."
+    },
+    "ja": {
+      "name": "数式キット",
+      "description": "データベースの数式で使える関数 slugify、wordCount、roman、progressBar、currency です。数式エディタの「プラグイン」に表示されます。"
+    },
+    "zh": {
+      "name": "公式工具包",
+      "description": "用于数据库公式的额外函数：slugify、wordCount、roman、progressBar 和 currency。它们显示在公式编辑器的“插件”分类中。"
+    },
+    "es": {
+      "name": "Kit de fórmulas",
+      "description": "Funciones extra para fórmulas de bases de datos: slugify, wordCount, roman, progressBar y currency. Aparecen en el editor de fórmulas, en Plugins."
+    },
+    "fr": {
+      "name": "Kit de formules",
+      "description": "Des fonctions en plus pour les formules de bases de données : slugify, wordCount, roman, progressBar et currency. Elles apparaissent dans l’éditeur de formules, sous Plugins."
+    }
+  },
   "icon": "sigma",
   "permissions": []
 }

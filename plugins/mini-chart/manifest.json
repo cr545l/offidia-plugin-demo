@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "A chart block (bar, line or donut) with its numbers kept in the page. Type /chart. Needs no permissions.",
+  "locales": {
+    "ko": {
+      "name": "미니 차트",
+      "description": "숫자를 페이지에 담아 두는 차트 블록(막대 · 꺾은선 · 도넛)입니다. /chart로 넣습니다. 권한이 필요 없습니다."
+    },
+    "ja": {
+      "name": "ミニチャート",
+      "description": "数値をページに保存するグラフブロック（棒・折れ線・ドーナツ）です。/chart で挿入します。権限は不要です。"
+    },
+    "zh": {
+      "name": "迷你图表",
+      "description": "把数字保存在页面中的图表块（柱状、折线或环形）。输入 /chart 插入。不需要任何权限。"
+    },
+    "es": {
+      "name": "Minigráfico",
+      "description": "Un bloque de gráfico (barras, líneas o anillo) que guarda sus números en la página. Escribe /chart. No necesita permisos."
+    },
+    "fr": {
+      "name": "Mini graphique",
+      "description": "Un bloc graphique (barres, courbe ou anneau) dont les chiffres restent dans la page. Tapez /chart. Aucune autorisation nécessaire."
+    }
+  },
   "icon": "chart-column",
   "permissions": []
 }

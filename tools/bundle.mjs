@@ -16,6 +16,14 @@ const CHECK = process.argv.includes('--check')
 const CATALOG = {
   name: 'offidia plugin demo',
   description: 'Example plugins for offidia: blocks, a page type, a database view, a side panel, formula functions, AI, network access and a theme. Each one is short enough to read in one sitting and copy.',
+  // Browse shows these in the app language; other languages see name and description above.
+  locales: {
+    ko: { name: 'offidia 플러그인 데모', description: 'offidia 예제 플러그인입니다: 블록, 페이지 종류, 데이터베이스 보기, 사이드 패널, 수식 함수, AI, 네트워크 접근, 테마. 하나하나 한자리에서 읽고 복사할 수 있을 만큼 짧습니다.' },
+    ja: { name: 'offidia プラグインデモ', description: 'offidia のサンプルプラグインです。ブロック、ページの種類、データベースビュー、サイドパネル、数式関数、AI、ネットワークアクセス、テーマ。どれも一度に読んでコピーできる短さです。' },
+    zh: { name: 'offidia 插件演示', description: 'offidia 示例插件：块、页面类型、数据库视图、侧边面板、公式函数、AI、网络访问和主题。每一个都短到可以一口气读完并复制。' },
+    es: { name: 'Demo de plugins de offidia', description: 'Plugins de ejemplo para offidia: bloques, un tipo de página, una vista de base de datos, un panel lateral, funciones de fórmula, IA, acceso a la red y un tema. Cada uno se lee de una sentada y se puede copiar.' },
+    fr: { name: 'Démo de plugins offidia', description: 'Des plugins d’exemple pour offidia : blocs, type de page, vue de base de données, panneau latéral, fonctions de formule, IA, accès réseau et thème. Chacun se lit d’une traite et se copie facilement.' },
+  },
 }
 const ORDER = ['mini-chart', 'chart-view', 'sketch-page', 'focus-timer', 'ai-summary', 'weather', 'formula-kit', 'word-count', 'paper-theme', 'hello-world']
 
@@ -23,9 +31,23 @@ const ID_RE = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/
 const VER_RE = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/
 const NET_RE = /^https:\/\/(\*\.)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*(:\d{1,5})?$/
 const PERMS = new Set(['doc:read', 'doc:write', 'ai'])
+const LANGS = ['en', 'ko', 'ja', 'zh', 'es', 'fr'] // offidia's app languages
 
-const errors = []
+const errors = [], warnings = []
 const fail = (id, msg) => errors.push(`${id}: ${msg}`)
+/** "locales": { ko: { name, description }, … } — app languages only, text fields within offidia's limits */
+function checkLocales(id, loc, { name = 80, description = 500 } = {}) {
+  if (loc == null) { warnings.push(`${id}: no "locales" (name and description show in English everywhere)`); return }
+  if (typeof loc !== 'object' || Array.isArray(loc)) { fail(id, '"locales" must be an object of language codes'); return }
+  for (const [lang, v] of Object.entries(loc)) {
+    if (!LANGS.includes(lang)) fail(id, `locales: unknown language "${lang}" (use ${LANGS.join(', ')})`)
+    else if (!v || typeof v !== 'object') fail(id, `locales.${lang} must be { name, description }`)
+    else for (const [f, max] of Object.entries({ name, description })) if (v[f] != null && (typeof v[f] !== 'string' || v[f].length > max)) fail(id, `locales.${lang}.${f} must be text up to ${max} characters`)
+  }
+  const missing = LANGS.filter((l) => l !== 'en' && !(l in loc))
+  if (missing.length) warnings.push(`${id}: no translation for ${missing.join(', ')}`)
+}
+checkLocales('catalog', CATALOG.locales, { name: 120 })
 const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null)
 
 const ids = readdirSync(join(ROOT, 'plugins')).filter((d) => statSync(join(ROOT, 'plugins', d)).isDirectory())
@@ -39,6 +61,7 @@ for (const id of ids) {
   if (!String(m.name || '').trim()) fail(id, 'name is missing')
   if (!VER_RE.test(m.version || '')) fail(id, 'version must look like 1.0.0')
   for (const p of m.permissions || []) if (!PERMS.has(p) && !(p.startsWith('net:') && NET_RE.test(p.slice(4)))) fail(id, 'unknown permission ' + JSON.stringify(p))
+  checkLocales(id, m.locales)
   const main = read(join(dir, 'main.js')), styles = read(join(dir, 'styles.css')) || ''
   if (!main || !main.trim()) fail(id, 'main.js is missing or empty')
   else if (main.length > 2e6) fail(id, 'main.js is larger than 2 MB')
@@ -53,11 +76,12 @@ const catalog = JSON.stringify({
   ...CATALOG,
   plugins: plugins.map(({ id, m }) => ({
     id, name: m.name, version: m.version, author: m.author || '', description: m.description || '', icon: m.icon || '',
-    permissions: m.permissions || [], path: `dist/${id}.json`, source: `plugins/${id}/`,
+    permissions: m.permissions || [], path: `dist/${id}.json`, source: `plugins/${id}/`, ...(m.locales ? { locales: m.locales } : {}),
   })),
 }, null, 2) + '\n'
 const bundles = plugins.map(({ id, m, main, styles }) => [`dist/${id}.json`, JSON.stringify({ manifest: m, main, styles }) + '\n'])
 
+for (const w of warnings) console.warn('! ' + w)
 if (errors.length) { console.error(errors.map((e) => '✗ ' + e).join('\n')); process.exit(1) }
 if (CHECK) {
   const stale = [['catalog.json', catalog], ...bundles].filter(([p, text]) => read(join(ROOT, p)) !== text).map(([p]) => p)

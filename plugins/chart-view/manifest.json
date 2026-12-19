@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "A database view that groups rows into a bar chart (count, or the sum of a number property). Click a bar to list its rows and open one. Pick it in a database view's Layout.",
+  "locales": {
+    "ko": {
+      "name": "차트 보기",
+      "description": "행을 막대 차트로 묶어 보여 주는 데이터베이스 보기입니다(개수 또는 숫자 속성의 합계). 막대를 누르면 그 행 목록이 나오고 행을 열 수 있습니다. 데이터베이스 보기의 레이아웃에서 고르세요."
+    },
+    "ja": {
+      "name": "チャートビュー",
+      "description": "行を棒グラフにまとめるデータベースビューです（件数、または数値プロパティの合計）。棒をクリックするとその行の一覧が出て、行を開けます。データベースビューのレイアウトで選んでください。"
+    },
+    "zh": {
+      "name": "图表视图",
+      "description": "把行汇总成柱状图的数据库视图（计数或数字属性的总和）。点击柱子可列出对应的行并打开。在数据库视图的布局中选择它。"
+    },
+    "es": {
+      "name": "Vista de gráfico",
+      "description": "Una vista de base de datos que agrupa las filas en un gráfico de barras (recuento o suma de una propiedad numérica). Haz clic en una barra para ver sus filas y abrir una. Elígela en el diseño de una vista."
+    },
+    "fr": {
+      "name": "Vue graphique",
+      "description": "Une vue de base de données qui regroupe les lignes en graphique à barres (nombre, ou somme d’une propriété numérique). Cliquez sur une barre pour voir ses lignes et en ouvrir une. Choisissez-la dans la disposition d’une vue."
+    }
+  },
   "icon": "chart-bar",
   "permissions": []
 }

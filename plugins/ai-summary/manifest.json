@@ -6,6 +6,28 @@
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
   "description": "A summary block that asks your AI provider to summarize the page, a command that adds a TL;DR callout, and a text_stats tool the AI chat can call. Uses the AI provider set up in Settings › AI; the plugin never sees the key.",
+  "locales": {
+    "ko": {
+      "name": "AI 요약",
+      "description": "이 페이지를 AI 프로바이더에게 요약시키는 요약 블록, 맨 위에 TL;DR 콜아웃을 넣는 명령, AI 채팅이 부를 수 있는 text_stats 도구입니다. 설정 › AI에서 정한 AI 프로바이더를 쓰며, 플러그인은 키를 보지 못합니다."
+    },
+    "ja": {
+      "name": "AI要約",
+      "description": "ページをAIプロバイダーに要約させる要約ブロック、先頭にTL;DRのコールアウトを追加するコマンド、AIチャットが呼び出せる text_stats ツールです。設定 › AI で設定したAIプロバイダーを使い、プラグインはキーを見られません。"
+    },
+    "zh": {
+      "name": "AI 摘要",
+      "description": "一个请 AI 提供商总结页面的摘要块、一个在顶部添加 TL;DR 标注的命令，以及 AI 聊天可以调用的 text_stats 工具。使用 设置 › AI 中设置的 AI 提供商，插件看不到密钥。"
+    },
+    "es": {
+      "name": "Resumen con IA",
+      "description": "Un bloque que pide a tu proveedor de IA un resumen de la página, un comando que añade un aviso destacado TL;DR y una herramienta text_stats que el chat de IA puede usar. Usa el proveedor de IA de Configuración › IA; el plugin nunca ve la clave."
+    },
+    "fr": {
+      "name": "Résumé IA",
+      "description": "Un bloc qui demande à votre fournisseur d’IA de résumer la page, une commande qui ajoute un encadré TL;DR et un outil text_stats que le chat IA peut appeler. Utilise le fournisseur d’IA de Paramètres › IA ; le plugin ne voit jamais la clé."
+    }
+  },
   "icon": "sparkles",
   "permissions": [
     "doc:read",
