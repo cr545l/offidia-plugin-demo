@@ -24,12 +24,14 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
   .sk-bar button:hover{background:var(--hover)}
   .sk-bar .sw{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid transparent}
   .sk-bar .sw.on,.sk-bar .sz.on{outline:2px solid var(--accent);outline-offset:1px}
-  .sk-bar .sp{flex:1}
-  .sk canvas{width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:var(--bg);touch-action:none;cursor:crosshair}
+  .sk-bar .inf{flex:1 1 0;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* zero basis: its text never decides where the bar wraps */
+  .sk-pad{position:relative}
+  .sk-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;pointer-events:none;user-select:none}
+  .sk canvas{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:var(--bg);touch-action:none;cursor:crosshair}
   .sk.ro canvas{cursor:default}
 `}))
 
-let strokes = [], color = COLORS[0], size = SIZES[1], ctxNow = null, canvas = null, info = null
+let strokes = [], color = COLORS[0], size = SIZES[1], ctxNow = null, canvas = null, info = null, hint = null
 
 const dark = () => offidia.theme.mode === 'dark'
 const ink = (c) => (c === COLORS[0] && dark() ? '#e3e2e0' : c) // the default ink follows the theme
@@ -47,7 +49,9 @@ function paint() {
     if (s.p.length === 2) g.lineTo(s.p[0] + 0.1, s.p[1])
     g.stroke()
   }
-  if (info) info.textContent = strokes.length ? count(strokes.length) : ctxNow?.edit ? t('draw') : t('empty')
+  // Changing this text must not move the canvas mid-stroke: the bar's layout ignores it (.inf) and the empty hint floats over the canvas.
+  if (info) info.textContent = strokes.length ? count(strokes.length) : ''
+  if (hint) hint.style.display = strokes.length ? 'none' : ''
 }
 function save() {
   const data = { strokes }
@@ -62,7 +66,10 @@ function render(root, ctx) {
   const wrap = document.createElement('div'); wrap.className = 'sk' + (ctx.edit ? '' : ' ro')
   const bar = document.createElement('div'); bar.className = 'sk-bar'
   canvas = document.createElement('canvas')
-  info = document.createElement('span')
+  info = document.createElement('span'); info.className = 'inf'
+  const pad = document.createElement('div'); pad.className = 'sk-pad'
+  hint = document.createElement('div'); hint.className = 'sk-hint'; hint.textContent = ctx.edit ? t('draw') : t('empty')
+  pad.append(canvas, hint)
   if (ctx.edit) {
     for (const c of COLORS) {
       const b = document.createElement('button'); b.className = 'sw' + (c === color ? ' on' : ''); b.style.background = ink(c); b.title = t('color')
@@ -76,8 +83,7 @@ function render(root, ctx) {
     }
     const undo = document.createElement('button'); undo.textContent = t('undo'); undo.onclick = () => { if (strokes.length) { strokes = strokes.slice(0, -1); paint(); save() } }
     const clear = document.createElement('button'); clear.textContent = t('clear'); clear.onclick = () => { if (strokes.length) { strokes = []; paint(); save() } }
-    const sp = document.createElement('span'); sp.className = 'sp'
-    bar.append(sp, info, undo, clear)
+    bar.append(info, undo, clear)
     let cur = null
     const at = (e) => { const r = canvas.getBoundingClientRect(), k = 1000 / r.width; return [Math.round((e.clientX - r.left) * k), Math.round((e.clientY - r.top) * k)] }
     canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); cur = { c: color, w: size, p: at(e) }; strokes = [...strokes, cur]; paint() }
@@ -89,7 +95,7 @@ function render(root, ctx) {
     }
     canvas.onpointerup = canvas.onpointercancel = () => { if (cur) { cur = null; save() } }
   } else bar.append(info)
-  wrap.append(bar, canvas)
+  wrap.append(bar, pad)
   root.append(wrap)
   paint()
 }
