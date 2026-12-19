@@ -1,0 +1,11 @@
+{
+  "id": "formula-kit",
+  "name": "Formula kit",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "Extra functions for database formulas: slugify, wordCount, roman, progressBar and currency. They appear in the formula editor under Plugins.",
+  "icon": "sigma",
+  "permissions": []
+}

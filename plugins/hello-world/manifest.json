@@ -1,0 +1,14 @@
+{
+  "id": "hello-world",
+  "name": "Hello world",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "The smallest useful plugin: a command and a slash item that writes a line. Copy this folder to start your own.",
+  "icon": "hand",
+  "permissions": [
+    "doc:read",
+    "doc:write"
+  ]
+}

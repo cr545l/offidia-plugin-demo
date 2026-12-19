@@ -1,0 +1,14 @@
+{
+  "id": "focus-timer",
+  "name": "Focus timer",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A focus (Pomodoro) timer in a side panel. Opens from the sidebar, the toolbar or Alt+Shift+F, follows the page you are on and can log a finished session to it.",
+  "icon": "timer",
+  "permissions": [
+    "doc:read",
+    "doc:write"
+  ]
+}

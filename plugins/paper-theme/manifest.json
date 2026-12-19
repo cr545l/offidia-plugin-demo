@@ -1,0 +1,11 @@
+{
+  "id": "paper-theme",
+  "name": "Paper theme",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "Warm paper colors for light mode and a soft sepia dark mode, with serif headings. A styles-only plugin: turn it off in Settings › Plugins to go back.",
+  "icon": "palette",
+  "permissions": []
+}

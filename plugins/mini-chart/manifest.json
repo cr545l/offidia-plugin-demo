@@ -1,0 +1,11 @@
+{
+  "id": "mini-chart",
+  "name": "Mini chart",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A chart block (bar, line or donut) with its numbers kept in the page. Type /chart. Needs no permissions.",
+  "icon": "chart-column",
+  "permissions": []
+}

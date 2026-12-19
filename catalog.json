@@ -1,0 +1,131 @@
+{
+  "name": "offidia plugin demo",
+  "description": "Example plugins for offidia: blocks, a page type, a database view, a side panel, formula functions, AI, network access and a theme. Each one is short enough to read in one sitting and copy.",
+  "plugins": [
+    {
+      "id": "mini-chart",
+      "name": "Mini chart",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "A chart block (bar, line or donut) with its numbers kept in the page. Type /chart. Needs no permissions.",
+      "icon": "chart-column",
+      "permissions": [],
+      "path": "dist/mini-chart.json",
+      "source": "plugins/mini-chart/"
+    },
+    {
+      "id": "chart-view",
+      "name": "Chart view",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "A database view that groups rows into a bar chart (count, or the sum of a number property). Click a bar to list its rows and open one. Pick it in a database view's Layout.",
+      "icon": "chart-bar",
+      "permissions": [],
+      "path": "dist/chart-view.json",
+      "source": "plugins/chart-view/"
+    },
+    {
+      "id": "sketch-page",
+      "name": "Sketch page",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "A new kind of page: a drawing canvas. Create one from the sidebar's + menu or with /Sketch page. The strokes are saved in the page.",
+      "icon": "pencil",
+      "permissions": [],
+      "path": "dist/sketch-page.json",
+      "source": "plugins/sketch-page/"
+    },
+    {
+      "id": "focus-timer",
+      "name": "Focus timer",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "A focus (Pomodoro) timer in a side panel. Opens from the sidebar, the toolbar or Alt+Shift+F, follows the page you are on and can log a finished session to it.",
+      "icon": "timer",
+      "permissions": [
+        "doc:read",
+        "doc:write"
+      ],
+      "path": "dist/focus-timer.json",
+      "source": "plugins/focus-timer/"
+    },
+    {
+      "id": "ai-summary",
+      "name": "AI summary",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "A summary block that asks your AI provider to summarize the page, a command that adds a TL;DR callout, and a text_stats tool the AI chat can call. Uses the AI provider set up in Settings › AI; the plugin never sees the key.",
+      "icon": "sparkles",
+      "permissions": [
+        "doc:read",
+        "doc:write",
+        "ai"
+      ],
+      "path": "dist/ai-summary.json",
+      "source": "plugins/ai-summary/"
+    },
+    {
+      "id": "weather",
+      "name": "Weather",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "A live weather block (now and the next 3 days) from Open-Meteo, which needs no API key. Shows how a plugin asks for network access to named addresses only, and has settings (units, default city).",
+      "icon": "cloud-sun",
+      "permissions": [
+        "net:https://api.open-meteo.com",
+        "net:https://geocoding-api.open-meteo.com"
+      ],
+      "path": "dist/weather.json",
+      "source": "plugins/weather/"
+    },
+    {
+      "id": "formula-kit",
+      "name": "Formula kit",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "Extra functions for database formulas: slugify, wordCount, roman, progressBar and currency. They appear in the formula editor under Plugins.",
+      "icon": "sigma",
+      "permissions": [],
+      "path": "dist/formula-kit.json",
+      "source": "plugins/formula-kit/"
+    },
+    {
+      "id": "word-count",
+      "name": "Word count",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "Counts words, characters and reading time of the page or of the selected text. Adds a toolbar button and the Alt+Shift+W shortcut.",
+      "icon": "whole-word",
+      "permissions": [
+        "doc:read"
+      ],
+      "path": "dist/word-count.json",
+      "source": "plugins/word-count/"
+    },
+    {
+      "id": "paper-theme",
+      "name": "Paper theme",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "Warm paper colors for light mode and a soft sepia dark mode, with serif headings. A styles-only plugin: turn it off in Settings › Plugins to go back.",
+      "icon": "palette",
+      "permissions": [],
+      "path": "dist/paper-theme.json",
+      "source": "plugins/paper-theme/"
+    },
+    {
+      "id": "hello-world",
+      "name": "Hello world",
+      "version": "1.0.0",
+      "author": "offidia",
+      "description": "The smallest useful plugin: a command and a slash item that writes a line. Copy this folder to start your own.",
+      "icon": "hand",
+      "permissions": [
+        "doc:read",
+        "doc:write"
+      ],
+      "path": "dist/hello-world.json",
+      "source": "plugins/hello-world/"
+    }
+  ]
+}

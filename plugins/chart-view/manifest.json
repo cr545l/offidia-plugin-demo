@@ -1,0 +1,11 @@
+{
+  "id": "chart-view",
+  "name": "Chart view",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A database view that groups rows into a bar chart (count, or the sum of a number property). Click a bar to list its rows and open one. Pick it in a database view's Layout.",
+  "icon": "chart-bar",
+  "permissions": []
+}

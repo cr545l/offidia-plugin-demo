@@ -1,0 +1,13 @@
+{
+  "id": "word-count",
+  "name": "Word count",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "Counts words, characters and reading time of the page or of the selected text. Adds a toolbar button and the Alt+Shift+W shortcut.",
+  "icon": "whole-word",
+  "permissions": [
+    "doc:read"
+  ]
+}

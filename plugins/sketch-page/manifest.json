@@ -1,0 +1,11 @@
+{
+  "id": "sketch-page",
+  "name": "Sketch page",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A new kind of page: a drawing canvas. Create one from the sidebar's + menu or with /Sketch page. The strokes are saved in the page.",
+  "icon": "pencil",
+  "permissions": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ai-summary",
+  "name": "AI summary",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A summary block that asks your AI provider to summarize the page, a command that adds a TL;DR callout, and a text_stats tool the AI chat can call. Uses the AI provider set up in Settings › AI; the plugin never sees the key.",
+  "icon": "sparkles",
+  "permissions": [
+    "doc:read",
+    "doc:write",
+    "ai"
+  ]
+}

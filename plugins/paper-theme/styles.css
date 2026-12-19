@@ -1,0 +1,12 @@
+/* Paper theme — offidia's colors are CSS variables on :root. Light mode first, then dark mode. */
+:root{
+  --bg:#fbf8f1;--fg:#3b352b;--muted:#7d7466;--faint:#aaa192;--line:#e8e1d2;--side:#f3eee3;
+  --hover:rgba(80,64,40,.07);--press:rgba(80,64,40,.14);--accent:#b35c2e;--sel:rgba(179,92,46,.16);--csel:rgba(179,92,46,.07);
+  --code-bg:#f2ecdf;--callout:#f2ecdf;--mark:#f6e2a6;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1f1b16;--fg:#e8dfcf;--muted:#a69a87;--faint:#776d5e;--line:#352f27;--side:#25201a;
+  --hover:rgba(255,240,210,.06);--press:rgba(255,240,210,.12);--accent:#d9915f;--sel:rgba(217,145,95,.26);--csel:rgba(217,145,95,.12);
+  --code-bg:#29231c;--callout:#29231c;
+}}
+.page-title,.blk[data-type=h1] .txt,.blk[data-type=h2] .txt,.blk[data-type=h3] .txt{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif KR","Nanum Myeongjo",serif}

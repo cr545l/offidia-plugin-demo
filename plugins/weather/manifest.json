@@ -1,0 +1,14 @@
+{
+  "id": "weather",
+  "name": "Weather",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A live weather block (now and the next 3 days) from Open-Meteo, which needs no API key. Shows how a plugin asks for network access to named addresses only, and has settings (units, default city).",
+  "icon": "cloud-sun",
+  "permissions": [
+    "net:https://api.open-meteo.com",
+    "net:https://geocoding-api.open-meteo.com"
+  ]
+}
