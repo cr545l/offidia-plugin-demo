@@ -29,7 +29,7 @@
       "name": "Mini chart",
       "version": "1.1.0",
       "author": "offidia",
-      "description": "A chart block (bar, line or donut) with its numbers kept in the page. Type /chart. Needs no permissions.",
+      "description": "A chart you fill in by typing labels and values right in the block (bar, line or donut), with no database. Handy for a few figures in a note; to chart database rows, use offidia’s own Chart view. Type /mini chart. Needs no permissions.",
       "icon": "chart-column",
       "permissions": [],
       "path": "dist/mini-chart.json",
@@ -37,56 +37,56 @@
       "locales": {
         "ko": {
           "name": "미니 차트",
-          "description": "숫자를 페이지에 담아 두는 차트 블록(막대 · 꺾은선 · 도넛)입니다. /chart로 넣습니다. 권한이 필요 없습니다."
+          "description": "블록 안에 이름과 값을 직접 적어 그리는 차트(막대 · 꺾은선 · 도넛)로, 데이터베이스가 필요 없습니다. 노트에 숫자 몇 개를 보여 줄 때 씁니다. 데이터베이스의 행을 모아 그리려면 offidia의 차트 보기를 쓰세요. /미니 차트로 넣고, 권한이 필요 없습니다."
         },
         "ja": {
           "name": "ミニチャート",
-          "description": "数値をページに保存するグラフブロック（棒・折れ線・ドーナツ）です。/chart で挿入します。権限は不要です。"
+          "description": "ブロックの中にラベルと値を直接入力して描くグラフ（棒・折れ線・ドーナツ）で、データベースは不要です。ノートで数値をいくつか見せたいときに使います。データベースの行を集計して描くには offidia のグラフビューを使ってください。/ミニチャート で挿入します。権限は不要です。"
         },
         "zh": {
           "name": "迷你图表",
-          "description": "把数字保存在页面中的图表块（柱状、折线或环形）。输入 /chart 插入。不需要任何权限。"
+          "description": "在块里直接填写标签和数值来绘制的图表（柱状、折线或环形），不需要数据库，适合在笔记里展示几个数字。要汇总数据库的行来绘图，请使用 offidia 自带的图表视图。输入 /迷你图表 插入。不需要任何权限。"
         },
         "es": {
           "name": "Minigráfico",
-          "description": "Un bloque de gráfico (barras, líneas o anillo) que guarda sus números en la página. Escribe /chart. No necesita permisos."
+          "description": "Un gráfico (barras, líneas o anillo) que rellenas escribiendo las etiquetas y los valores en el propio bloque, sin base de datos. Sirve para mostrar unas cifras en una nota; para graficar filas de una base de datos, usa la Vista de gráfico de offidia. Escribe /minigráfico. No necesita permisos."
         },
         "fr": {
           "name": "Mini graphique",
-          "description": "Un bloc graphique (barres, courbe ou anneau) dont les chiffres restent dans la page. Tapez /chart. Aucune autorisation nécessaire."
+          "description": "Un graphique (barres, courbe ou anneau) que vous remplissez en saisissant les libellés et les valeurs directement dans le bloc, sans base de données. Pratique pour montrer quelques chiffres dans une note ; pour représenter les lignes d’une base de données, utilisez la Vue graphique d’offidia. Tapez /mini graphique. Aucune autorisation nécessaire."
         }
       }
     },
     {
-      "id": "chart-view",
-      "name": "Chart view",
-      "version": "1.1.0",
+      "id": "heatmap-view",
+      "name": "Heatmap view",
+      "version": "1.0.0",
       "author": "offidia",
-      "description": "A database view that groups rows into a bar chart (count, or the sum of a number property). Click a bar to list its rows and open one. Pick it in a database view's Layout.",
-      "icon": "chart-bar",
+      "description": "A database view with one square per day, colored by how many rows fall on it, like a contribution graph. See at a glance which days were busy and how long a streak lasted; click a day to list its rows. Uses a date or Created time property. Pick it in View settings › Layout.",
+      "icon": "grid-3x3",
       "permissions": [],
-      "path": "dist/chart-view.json",
-      "source": "plugins/chart-view/",
+      "path": "dist/heatmap-view.json",
+      "source": "plugins/heatmap-view/",
       "locales": {
         "ko": {
-          "name": "차트 보기",
-          "description": "행을 막대 차트로 묶어 보여 주는 데이터베이스 보기입니다(개수 또는 숫자 속성의 합계). 막대를 누르면 그 행 목록이 나오고 행을 열 수 있습니다. 데이터베이스 보기의 레이아웃에서 고르세요."
+          "name": "히트맵 보기",
+          "description": "날마다 한 칸씩, 그날에 속한 행이 많을수록 진하게 칠하는 데이터베이스 보기입니다(GitHub 잔디처럼). 어느 날 몰렸는지, 며칠 연속했는지 한눈에 보이고, 칸을 누르면 그날의 행이 나옵니다. 날짜 또는 생성 일시 속성을 씁니다. 보기 설정 › 레이아웃에서 고르세요."
         },
         "ja": {
-          "name": "チャートビュー",
-          "description": "行を棒グラフにまとめるデータベースビューです（件数、または数値プロパティの合計）。棒をクリックするとその行の一覧が出て、行を開けます。データベースビューのレイアウトで選んでください。"
+          "name": "ヒートマップビュー",
+          "description": "1日1マス、その日の行が多いほど濃く塗るデータベースビューです（GitHub の草のように）。どの日に集中したか、何日続いたかがひと目でわかり、マスをクリックするとその日の行が表示されます。日付または作成日時プロパティを使います。ビューの設定 › レイアウトで選んでください。"
         },
         "zh": {
-          "name": "图表视图",
-          "description": "把行汇总成柱状图的数据库视图（计数或数字属性的总和）。点击柱子可列出对应的行并打开。在数据库视图的布局中选择它。"
+          "name": "热力图视图",
+          "description": "每天一个方格、当天的行越多颜色越深的数据库视图（就像 GitHub 的贡献图）。哪天最忙、连续了几天一目了然，点击方格即可列出当天的行。使用日期或创建时间属性。请在视图设置 › 布局中选择。"
         },
         "es": {
-          "name": "Vista de gráfico",
-          "description": "Una vista de base de datos que agrupa las filas en un gráfico de barras (recuento o suma de una propiedad numérica). Haz clic en una barra para ver sus filas y abrir una. Elígela en el diseño de una vista."
+          "name": "Vista de mapa de calor",
+          "description": "Una vista de base de datos con un cuadro por día, más oscuro cuantas más filas caen ese día, como un gráfico de contribuciones. Muestra de un vistazo qué días hubo más actividad y cuánto duró una racha; haz clic en un día para ver sus filas. Usa una propiedad de fecha o de fecha de creación. Elígela en Configuración de la vista › Diseño."
         },
         "fr": {
-          "name": "Vue graphique",
-          "description": "Une vue de base de données qui regroupe les lignes en graphique à barres (nombre, ou somme d’une propriété numérique). Cliquez sur une barre pour voir ses lignes et en ouvrir une. Choisissez-la dans la disposition d’une vue."
+          "name": "Vue carte de chaleur",
+          "description": "Une vue de base de données avec une case par jour, d’autant plus foncée que des lignes tombent ce jour-là, comme un graphique de contributions. On voit d’un coup d’œil les jours chargés et la durée d’une série ; cliquez sur un jour pour voir ses lignes. Utilise une propriété date ou date de création. Choisissez-la dans Paramètres de la vue › Disposition."
         }
       }
     },

@@ -25,7 +25,7 @@ const CATALOG = {
     fr: { name: 'Démo de plugins offidia', description: 'Des plugins d’exemple pour offidia : blocs, type de page, vue de base de données, panneau latéral, fonctions de formule, IA, accès réseau et thème. Chacun se lit d’une traite et se copie facilement.' },
   },
 }
-const ORDER = ['mini-chart', 'chart-view', 'sketch-page', 'focus-timer', 'ai-summary', 'weather', 'formula-kit', 'word-count', 'paper-theme', 'hello-world']
+const ORDER = ['mini-chart', 'heatmap-view', 'sketch-page', 'focus-timer', 'ai-summary', 'weather', 'formula-kit', 'word-count', 'paper-theme', 'hello-world']
 
 const ID_RE = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/
 const VER_RE = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/

@@ -1,0 +1,33 @@
+{
+  "id": "heatmap-view",
+  "name": "Heatmap view",
+  "version": "1.0.0",
+  "api": 1,
+  "author": "offidia",
+  "url": "https://github.com/cr545l/offidia-plugin-demo",
+  "description": "A database view with one square per day, colored by how many rows fall on it, like a contribution graph. See at a glance which days were busy and how long a streak lasted; click a day to list its rows. Uses a date or Created time property. Pick it in View settings › Layout.",
+  "locales": {
+    "ko": {
+      "name": "히트맵 보기",
+      "description": "날마다 한 칸씩, 그날에 속한 행이 많을수록 진하게 칠하는 데이터베이스 보기입니다(GitHub 잔디처럼). 어느 날 몰렸는지, 며칠 연속했는지 한눈에 보이고, 칸을 누르면 그날의 행이 나옵니다. 날짜 또는 생성 일시 속성을 씁니다. 보기 설정 › 레이아웃에서 고르세요."
+    },
+    "ja": {
+      "name": "ヒートマップビュー",
+      "description": "1日1マス、その日の行が多いほど濃く塗るデータベースビューです（GitHub の草のように）。どの日に集中したか、何日続いたかがひと目でわかり、マスをクリックするとその日の行が表示されます。日付または作成日時プロパティを使います。ビューの設定 › レイアウトで選んでください。"
+    },
+    "zh": {
+      "name": "热力图视图",
+      "description": "每天一个方格、当天的行越多颜色越深的数据库视图（就像 GitHub 的贡献图）。哪天最忙、连续了几天一目了然，点击方格即可列出当天的行。使用日期或创建时间属性。请在视图设置 › 布局中选择。"
+    },
+    "es": {
+      "name": "Vista de mapa de calor",
+      "description": "Una vista de base de datos con un cuadro por día, más oscuro cuantas más filas caen ese día, como un gráfico de contribuciones. Muestra de un vistazo qué días hubo más actividad y cuánto duró una racha; haz clic en un día para ver sus filas. Usa una propiedad de fecha o de fecha de creación. Elígela en Configuración de la vista › Diseño."
+    },
+    "fr": {
+      "name": "Vue carte de chaleur",
+      "description": "Une vue de base de données avec une case par jour, d’autant plus foncée que des lignes tombent ce jour-là, comme un graphique de contributions. On voit d’un coup d’œil les jours chargés et la durée d’une série ; cliquez sur un jour pour voir ses lignes. Utilise une propriété date ou date de création. Choisissez-la dans Paramètres de la vue › Disposition."
+    }
+  },
+  "icon": "grid-3x3",
+  "permissions": []
+}

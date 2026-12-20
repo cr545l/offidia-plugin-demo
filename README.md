@@ -7,8 +7,8 @@ Each plugin is a short, readable `main.js`, so you can copy one and start your o
 
 | Plugin | Shows | Permissions |
 | --- | --- | --- |
-| [Mini chart](plugins/mini-chart/main.js) | A block type with its own data and editor (`/chart`) | none |
-| [Chart view](plugins/chart-view/main.js) | A database view: rows grouped into bars, click to open a row | none |
+| [Mini chart](plugins/mini-chart/main.js) | A block type with its own data and editor: a chart of numbers typed into the block, no database (`/mini chart`) | none |
+| [Heatmap view](plugins/heatmap-view/main.js) | A database view: one square per day colored by how many rows fall on it, click a day to list and open its rows | none |
 | [Sketch page](plugins/sketch-page/main.js) | A page type: a drawing canvas, from the sidebar's **+** menu | none |
 | [Focus timer](plugins/focus-timer/main.js) | A sidebar panel, a toolbar button, `Alt+Shift+F`, settings, `page` / `mode` events, writing to the page | `doc:read` `doc:write` |
 | [AI summary](plugins/ai-summary/main.js) | `ai.complete` through your own AI provider (the plugin never sees the key) and an AI tool the chat can call | `doc:read` `doc:write` `ai` |

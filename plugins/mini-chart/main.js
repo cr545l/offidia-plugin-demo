@@ -4,12 +4,12 @@
 const { blocks, slash } = offidia
 
 const t = offidia.i18n({
-  en: { name: 'Mini chart', hint: 'Bar, line or donut chart', kw: 'graph plot', sample: 'Visitors', bar: 'Bar', line: 'Line', donut: 'Donut', empty: 'No data yet', label: 'Label', title: 'Title', remove: 'Remove row', add: '+ Add row' },
-  ko: { name: '미니 차트', hint: '막대 · 꺾은선 · 도넛 차트', kw: '차트 그래프', sample: '방문자', bar: '막대', line: '꺾은선', donut: '도넛', empty: '아직 데이터가 없습니다', label: '이름', title: '제목', remove: '줄 지우기', add: '+ 줄 추가' },
-  ja: { name: 'ミニチャート', hint: '棒・折れ線・ドーナツのグラフ', kw: 'チャート グラフ', sample: '訪問者', bar: '棒', line: '折れ線', donut: 'ドーナツ', empty: 'まだデータがありません', label: 'ラベル', title: 'タイトル', remove: '行を削除', add: '+ 行を追加' },
-  zh: { name: '迷你图表', hint: '柱状图、折线图或环形图', kw: '图表 图形', sample: '访客', bar: '柱状', line: '折线', donut: '环形', empty: '还没有数据', label: '标签', title: '标题', remove: '删除行', add: '+ 添加行' },
-  es: { name: 'Minigráfico', hint: 'Gráfico de barras, líneas o anillo', kw: 'gráfico gráfica', sample: 'Visitantes', bar: 'Barras', line: 'Líneas', donut: 'Anillo', empty: 'Aún no hay datos', label: 'Etiqueta', title: 'Título', remove: 'Quitar fila', add: '+ Añadir fila' },
-  fr: { name: 'Mini graphique', hint: 'Graphique en barres, courbe ou anneau', kw: 'graphique diagramme', sample: 'Visiteurs', bar: 'Barres', line: 'Courbe', donut: 'Anneau', empty: 'Pas encore de données', label: 'Libellé', title: 'Titre', remove: 'Supprimer la ligne', add: '+ Ajouter une ligne' },
+  en: { name: 'Mini chart', hint: 'Type the numbers in, no database', kw: 'graph plot', sample: 'Visitors', bar: 'Bar', line: 'Line', donut: 'Donut', empty: 'No data yet', label: 'Label', title: 'Title', remove: 'Remove row', add: '+ Add row' },
+  ko: { name: '미니 차트', hint: '값을 직접 적는 차트 · 데이터베이스 없이', kw: '차트 그래프', sample: '방문자', bar: '막대', line: '꺾은선', donut: '도넛', empty: '아직 데이터가 없습니다', label: '이름', title: '제목', remove: '줄 지우기', add: '+ 줄 추가' },
+  ja: { name: 'ミニチャート', hint: '値を直接入力するグラフ・データベース不要', kw: 'チャート グラフ', sample: '訪問者', bar: '棒', line: '折れ線', donut: 'ドーナツ', empty: 'まだデータがありません', label: 'ラベル', title: 'タイトル', remove: '行を削除', add: '+ 行を追加' },
+  zh: { name: '迷你图表', hint: '直接填写数值的图表，无需数据库', kw: '图表 图形', sample: '访客', bar: '柱状', line: '折线', donut: '环形', empty: '还没有数据', label: '标签', title: '标题', remove: '删除行', add: '+ 添加行' },
+  es: { name: 'Minigráfico', hint: 'Escribe tú los valores, sin base de datos', kw: 'gráfico gráfica', sample: 'Visitantes', bar: 'Barras', line: 'Líneas', donut: 'Anillo', empty: 'Aún no hay datos', label: 'Etiqueta', title: 'Título', remove: 'Quitar fila', add: '+ Añadir fila' },
+  fr: { name: 'Mini graphique', hint: 'Saisissez vos valeurs, sans base de données', kw: 'graphique diagramme', sample: 'Visiteurs', bar: 'Barres', line: 'Courbe', donut: 'Anneau', empty: 'Pas encore de données', label: 'Libellé', title: 'Titre', remove: 'Supprimer la ligne', add: '+ Ajouter une ligne' },
 })
 
 const PALETTE = ['#2383e2', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2', '#ec4647', '#008a17']

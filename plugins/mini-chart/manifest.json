@@ -5,27 +5,27 @@
   "api": 1,
   "author": "offidia",
   "url": "https://github.com/cr545l/offidia-plugin-demo",
-  "description": "A chart block (bar, line or donut) with its numbers kept in the page. Type /chart. Needs no permissions.",
+  "description": "A chart you fill in by typing labels and values right in the block (bar, line or donut), with no database. Handy for a few figures in a note; to chart database rows, use offidia’s own Chart view. Type /mini chart. Needs no permissions.",
   "locales": {
     "ko": {
       "name": "미니 차트",
-      "description": "숫자를 페이지에 담아 두는 차트 블록(막대 · 꺾은선 · 도넛)입니다. /chart로 넣습니다. 권한이 필요 없습니다."
+      "description": "블록 안에 이름과 값을 직접 적어 그리는 차트(막대 · 꺾은선 · 도넛)로, 데이터베이스가 필요 없습니다. 노트에 숫자 몇 개를 보여 줄 때 씁니다. 데이터베이스의 행을 모아 그리려면 offidia의 차트 보기를 쓰세요. /미니 차트로 넣고, 권한이 필요 없습니다."
     },
     "ja": {
       "name": "ミニチャート",
-      "description": "数値をページに保存するグラフブロック（棒・折れ線・ドーナツ）です。/chart で挿入します。権限は不要です。"
+      "description": "ブロックの中にラベルと値を直接入力して描くグラフ（棒・折れ線・ドーナツ）で、データベースは不要です。ノートで数値をいくつか見せたいときに使います。データベースの行を集計して描くには offidia のグラフビューを使ってください。/ミニチャート で挿入します。権限は不要です。"
     },
     "zh": {
       "name": "迷你图表",
-      "description": "把数字保存在页面中的图表块（柱状、折线或环形）。输入 /chart 插入。不需要任何权限。"
+      "description": "在块里直接填写标签和数值来绘制的图表（柱状、折线或环形），不需要数据库，适合在笔记里展示几个数字。要汇总数据库的行来绘图，请使用 offidia 自带的图表视图。输入 /迷你图表 插入。不需要任何权限。"
     },
     "es": {
       "name": "Minigráfico",
-      "description": "Un bloque de gráfico (barras, líneas o anillo) que guarda sus números en la página. Escribe /chart. No necesita permisos."
+      "description": "Un gráfico (barras, líneas o anillo) que rellenas escribiendo las etiquetas y los valores en el propio bloque, sin base de datos. Sirve para mostrar unas cifras en una nota; para graficar filas de una base de datos, usa la Vista de gráfico de offidia. Escribe /minigráfico. No necesita permisos."
     },
     "fr": {
       "name": "Mini graphique",
-      "description": "Un bloc graphique (barres, courbe ou anneau) dont les chiffres restent dans la page. Tapez /chart. Aucune autorisation nécessaire."
+      "description": "Un graphique (barres, courbe ou anneau) que vous remplissez en saisissant les libellés et les valeurs directement dans le bloc, sans base de données. Pratique pour montrer quelques chiffres dans une note ; pour représenter les lignes d’une base de données, utilisez la Vue graphique d’offidia. Tapez /mini graphique. Aucune autorisation nécessaire."
     }
   },
   "icon": "chart-column",
